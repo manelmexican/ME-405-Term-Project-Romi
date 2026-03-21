@@ -1,7 +1,7 @@
 # ME-405-Term-Project-Romi
 Files which support the ME405 mechatronics course at Cal Poly State University, SLO.
 
-Demo of our robot "Oil Spill" during our in-lab time trials:
+Demo of our robot "Oil Spill" during our in-lab time trials: https://youtu.be/zeJCILEcNh8?si=rC6UdLYrefy9bwi2
 
 Romi Robot — Autonomous Track Navigation ME 405 | Cal Poly
 

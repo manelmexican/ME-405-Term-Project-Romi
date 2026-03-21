@@ -223,6 +223,15 @@ Encoder Based Navigation
 
 All turns and fixed distance moves use quadrature encoder counts rather than time. The Romi encoders provide 1440 counts per revolution. With a wheel diameter of 70mm the circumference is approximately 220mm, giving a resolution of about 0.15mm per count. This makes navigation independent of battery voltage. As batteries drain and motors slow down, the robot still travels the correct distance before transitioning states.
 
+Results
+
+The robot was unable to complete the course but was quick to complete the portions of the course that it did manage to cover. It managed to reach checkpoint 4 of the track in 36 seconds, which is on track for a sub-1-minute end time if it were able to complete the entire course. It consistently sped through the four checkpoints, with most of the errors existing on checkpoint 2 specifically. Our robot had trouble moving on past checkpoint 4 since it had a hard time turning itself completely around to continue the track.
+
+Its line reading was very consistent despite it oscillating repeatedly due to it overcorrecting its position when not aligned with the track. It followed the line effortlessly, regardless of the alignment of the track. On the sharp angle at checkpoint 2, we did have to raise the Kp value to get a harder turn before reducing it back down to allow smooth corrections on the windy path between checkpoints 2 and 3.
+
+Once it got to the garage section of the track, the hard coded movement was very consistent and only had minimal errors when testing. The bumper sensors worked as intended, signaling our robot to reverse and turn consistently during every run. We did, however, have an issue with our robot detecting the line again afterwards and following the correct path.
+
+
 Diagrams
 
 <img width="975" height="1239" alt="image" src="https://github.com/user-attachments/assets/516cee3f-15b5-48cb-8753-43e9e33185a6" />

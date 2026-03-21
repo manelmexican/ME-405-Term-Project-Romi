@@ -233,17 +233,13 @@ Task diagram for Romi
 
 FSM for task_motor.py
 
-<img width="447" height="752" alt="image" src="https://github.com/user-attachments/assets/c484b94d-8e88-4c27-881c-afaeb6081063" />
-
-Task diagram for task_motor.py
-
 <img width="472" height="752" alt="image" src="https://github.com/user-attachments/assets/6b041f6e-7aab-4604-8078-bd5e84c8c949" />
 
-Task diagram for task_imu.py
+FSM for task_imu.py
 
 <img width="380" height="780" alt="image" src="https://github.com/user-attachments/assets/ef1aca01-1a4f-4c12-b6bf-f6cba089a572" />
 
-Task diagram for task_observer.py
+FSM for task_observer.py
 
 <img width="975" height="294" alt="image" src="https://github.com/user-attachments/assets/e0d3be0b-4945-4213-8a50-530e7330f847" />
 

@@ -5,6 +5,7 @@ Demo of our robot "Oil Spill" during our in-lab time trials:
 
 Romi Robot — Autonomous Track Navigation ME 405 | Cal Poly
 
+
 Overview
 
 This project implements a fully autonomous navigation program for a Pololu Romi robot platform. The robot completes a predefined track without any human input after calibration and startup.
@@ -17,6 +18,7 @@ The robot performs the following sequence:
 5.	Dashed Line Detection — detects the end of the slalom via a dashed line pattern and performs a 180° in-place rotation
 6.	Return to Start — navigates back to the starting position to complete the full track
 The program is built on a cooperative multitasking architecture using a priority scheduler, with inter-task communication handled through shared variables and queues. All navigation decisions are made in real time using sensor feedback from the line sensor array and IMU.
+
 
 Hardware
 

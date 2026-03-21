@@ -92,8 +92,15 @@ Inter-Task Communication
 Tasks communicate through shared variables and queues implemented in task_share.py. These are thread-safe objects that allow 
 data to be passed between tasks without race conditions. The key shared variables used are:
 
-goFlag — signals all tasks to start or stop setpointShare — base motor effort for line following linePosShare — line sensor centroid published by left motor, read by right motor turnDoneShare — synchronization flag for leader/follower turn coordination bumperFlag — set by bumper task when a switch is triggered psi_share — IMU heading in radians published by IMU task psi_dot_share — IMU yaw rate in radians per second
+goFlag — signals all tasks to start or stop setpointShare — base motor effort for line following 
+linePosShare — line sensor centroid published by left motor, read by right motor 
+turnDoneShare — synchronization flag for leader/follower turn coordination 
+bumperFlag — set by bumper task when a switch is triggered 
+psi_share — IMU heading in radians published by IMU task 
+psi_dot_share — IMU yaw rate in radians per second
+
 File Structure
+
 The project is organized into the following files:
 main.py — initializes hardware, creates shared variables, instantiates tasks, runs scheduler 
 task_motor.py — motor control state machine, line following, turning, all navigation logic 

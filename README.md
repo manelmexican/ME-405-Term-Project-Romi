@@ -229,6 +229,10 @@ Diagrams
 
 Task diagram for Romi
 
+<img width="715" height="605" alt="image" src="https://github.com/user-attachments/assets/57f7306e-c21f-4d0b-b34a-941159f72c57" />
+
+FSM for task_motor.py
+
 <img width="447" height="752" alt="image" src="https://github.com/user-attachments/assets/c484b94d-8e88-4c27-881c-afaeb6081063" />
 
 Task diagram for task_motor.py

@@ -223,6 +223,10 @@ Encoder Based Navigation
 
 All turns and fixed distance moves use quadrature encoder counts rather than time. The Romi encoders provide 1440 counts per revolution. With a wheel diameter of 70mm the circumference is approximately 220mm, giving a resolution of about 0.15mm per count. This makes navigation independent of battery voltage. As batteries drain and motors slow down, the robot still travels the correct distance before transitioning states.
 
+Diagrams
+
+<img width="447" height="752" alt="image" src="https://github.com/user-attachments/assets/c484b94d-8e88-4c27-881c-afaeb6081063" />
+Task diagram for task_motor.py
 
 
 

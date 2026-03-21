@@ -245,56 +245,94 @@ If we were to continue the project, we could make multiple improvements on the r
 Overall, this project highlighted the importance of balancing open-loop and closed-loop control strategies. While hard-coded movements can simplify certain tasks and aid in navigating tricky portions of the track, robust navigation in those environments would require continuous feedback and adaptability. 
 
 Wiring chart
+
 StM32 Board:
-D8  Left Motor PWM
-D7  Left Motor DIR
-D10  Left Motor nSLP
-D9  Right Motor PWM
-D12  Right Motor DIR
-D11  Right Motor nSLP
-A0  Left Encoder A
-B3  Left Encoder B
-B4  Right Encoder A 
-B5  Right Encoder B
-B2  Left Bumper
-C13  Right Bumper
+
+D8 --> Left Motor PWM
+
+D7 --> Left Motor DIR
+
+D10 --> Left Motor nSLP
+
+D9 --> Right Motor PWM
+
+D12 --> Right Motor DIR
+
+D11 --> Right Motor nSLP
+
+A0 --> Left Encoder A
+
+B3 --> Left Encoder B
+
+B4 --> Right Encoder A 
+
+B5 --> Right Encoder B
+
+B2 --> Left Bumper
+
+C13 --> Right Bumper
 
 Motors:
-OUT  Left/Right motor terminals
-VCC  3.3V
-GND  GND
+
+OUT --> Left/Right motor terminals
+
+VCC --> 3.3V
+
+GND --> GND
 
 Left Encoder:
-A channel  A0
-B channel  B3
-VCC  5V
-GND  GND
+
+A channel --> A0
+
+B channel --> B3
+
+VCC --> 5V
+
+GND --> GND
 
 Right Encoder:
-A channel  B4
-B channel  B5
-VCC  5V
-GND  GND
+
+A channel --> B4
+
+B channel --> B5
+
+VCC --> 5V
+
+GND --> GND
 
 Bumper Sensor (each):
-COM  GND
-NO  B2, C13
-NC  Not connected
+
+COM --> GND
+
+NO --> B2, C13
+
+NC --> Not connected
 
 Line Sensor:
-Sensor Outputs  B0, A4, C0, C1, C5, A5, B1, C4, C2, C3, A1
-VCC  3.3V
-GND  GND
-Emitter Control  Always ON
+
+Sensor Outputs --> B0, A4, C0, C1, C5, A5, B1, C4, C2, C3, A1
+
+VCC --> 3.3V
+
+GND --> GND
+
+Emitter Control --> Always ON
 
 IMU (BNO055):
+
 I2C(2)
-SCL  PB10
-SDA  PB11
-IMU SDA  SDA (I2C2)
-IMU SCL  SCL (I2C2)
-VCC  3.3V
-GND  GND
+
+SCL --> PB10
+
+SDA --> PB11
+
+IMU SDA --> SDA -->I2C(2)
+
+IMU SCL --> SCL -->I2C(2)
+
+VCC --> 3.3V
+
+GND --> GND
 
 
 Diagrams

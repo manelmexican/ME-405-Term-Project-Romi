@@ -233,7 +233,7 @@ Task diagram for Romi
 
 FSM for task_motor.py
 
-<img width="472" height="752" alt="image" src="https://github.com/user-attachments/assets/6b041f6e-7aab-4604-8078-bd5e84c8c949" />
+![task_IMU FSM](https://github.com/user-attachments/assets/700fd01e-5970-4707-a131-a9acb6e4104b)
 
 FSM for task_imu.py
 

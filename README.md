@@ -31,7 +31,8 @@ Hardware
 
 •	Dual DC motors with quadrature encoders
 
- Mechanical Design
+
+Mechanical Design
 
 The mechanical design of the Romi robot was designed to be simple, making use of the existing mounting holes on the Romi chassis to mount all the robot's components without any custom-made parts. 
 The line sensor array and limit switches were mounted directly to the chassis using screws and standoffs, matching the existing mounting holes on both the sensors and the chassis. 

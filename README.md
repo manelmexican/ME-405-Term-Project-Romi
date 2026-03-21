@@ -39,8 +39,11 @@ Hardware
 Mechanical Design
 
 The mechanical design of the Romi robot was designed to be simple, making use of the existing mounting holes on the Romi chassis to mount all the robot's components without any custom-made parts. 
+
 The line sensor array and limit switches were mounted directly to the chassis using screws and standoffs, matching the existing mounting holes on both the sensors and the chassis. 
+
 The most significant mechanical design change made during the development process was in relation to the height of the line sensor array relative to the ground surface. Initially, it had been set to a height of 10mm relative to the ground surface. However, it was found that after lowering it to a height of 3mm relative to the ground surface, the readings were more consistent. This had a significant impact on line following capability over the entire track. 
+
 Wire management was mainly done by taping the wires to the side of the chassis to ensure they were clear of the wheels. This ensures that there is no interference during the operation of the robot. Other than that, no major mechanical modifications were made to the standard Romi robot platform.
  
 

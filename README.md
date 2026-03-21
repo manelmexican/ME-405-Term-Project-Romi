@@ -18,15 +18,20 @@ The robot performs the following sequence:
 The program is built on a cooperative multitasking architecture using a priority scheduler, with inter-task communication handled through shared variables and queues. All navigation decisions are made in real time using sensor feedback from the line sensor array and IMU.
 
 Hardware
+
 •	Pololu Romi 32U4 chassis
+
 •	STM32 Nucleo microcontroller
+
 •	Pololu QTRX-HD-11A 11-sensor reflectance array
+
 •	BNO055 9-DOF IMU (I2C)
+
 •	Two QiAOH KW11-2 limit switch bump sensors
+
 •	Dual DC motors with quadrature encoders
 
- 
-Mechanical Design
+ Mechanical Design
 
 The mechanical design of the Romi robot was designed to be simple, making use of the existing mounting holes on the Romi chassis to mount all the robot's components without any custom-made parts. 
 The line sensor array and limit switches were mounted directly to the chassis using screws and standoffs, matching the existing mounting holes on both the sensors and the chassis. 

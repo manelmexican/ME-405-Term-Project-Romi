@@ -241,6 +241,10 @@ FSM for task_imu.py
 
 FSM for task_observer.py
 
+![task_bumper FSM](https://github.com/user-attachments/assets/e6f09bf5-4cc9-4aaf-9b92-cfad4046f5e4)
+
+FSM for task_bumper.py
+
 <img width="975" height="294" alt="image" src="https://github.com/user-attachments/assets/e0d3be0b-4945-4213-8a50-530e7330f847" />
 
 Block diagram for Control Structure

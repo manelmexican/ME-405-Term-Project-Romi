@@ -50,28 +50,48 @@ Wire management was mainly done by taping the wires to the side of the chassis t
 Electrical Design
 
 The Romi robot is powered by six AA batteries mounted in the chassis battery holder, which provides approximately 9V to the system. The STM32 Nucleo board is mounted directly on top of the Romi chassis and interfaces with all sensors and actuators through jumper wires connected to its GPIO pins.
+
 Motors and Encoders
+
 The two DC motors are driven through the Romi's onboard DRV8838 motor drivers using PWM signals and direction pins from the Nucleo. The motor control cables use three wires each (green, blue, yellow) with heatshrink splices, and are approximately 8 inches long with a 3 inch split at the motor end. The quadrature encoders are wired directly to the Nucleo using hardware timer pins capable of encoder mode. Each encoder cable uses two signal wires (yellow and blue) with a crossed heatshrink splice to correct for connector orientation.
+
 Line Sensor
+
 The Pololu QTRX-HD-11A line sensor array uses 11 analog signal wires connected to ADC-capable GPIO pins on the Nucleo, plus additional wires for power (3.3V) and ground. The emitters are always on, tied directly to 3.3V, with no external control pin required.
+
 IMU
+
 The BNO055 9-DOF IMU communicates with the Nucleo over I2C (pins SDA and SCL) at 100kHz. It is powered from the Nucleo's 3.3V output. No level shifting was required since both the Nucleo and BNO055 operate at 3.3V logic. The IMU is initialized in NDOF fusion mode, which provides absolute heading in degrees that is then converted to radians in software. Yaw rate is also read from the gyroscope for optional use.
+
 Bump Sensors
+
 The two limit switches are wired with one wire soldered to ground and one to a digital GPIO pin on the Nucleo. The Nucleo's internal pull-up resistors are enabled in software, so the pin reads high normally and drops low when the switch is pressed. Left bumper is connected to pin PB2 and right bumper to PC13.
 
 Software Architecture
 
-The software is written in MicroPython and runs on the STM32 Nucleo microcontroller. It is organized around a cooperative multitasking framework that schedules multiple concurrent tasks without requiring an operating system or interrupts.
+The software is written in MicroPython and runs on the STM32 Nucleo microcontroller. It is organized around a cooperative 
+multitasking framework that schedules multiple concurrent tasks without requiring an operating system or interrupts.
+
 Cooperative Multitasking
+
 The program uses a priority-based cooperative scheduler implemented in cotask.py. Each task is a Python generator function that yields control back to the scheduler after each execution cycle. The scheduler runs each task at its assigned period and priority, ensuring time-sensitive tasks like the bumper check run more frequently than lower priority tasks.
+
 The task periods and priorities are as follows:
 Left Motor Task — priority 2, period 20ms 
+
 Right Motor Task — priority 2, period 20ms 
+
 IMU Task — priority 2, period 20ms 
+
 Bumper Task — priority 3, period 5ms
+
 The bumper task runs at the highest priority and shortest period to ensure wall contact is detected as quickly as possible.
+
 Inter-Task Communication
-Tasks communicate through shared variables and queues implemented in task_share.py. These are thread-safe objects that allow data to be passed between tasks without race conditions. The key shared variables used are:
+
+Tasks communicate through shared variables and queues implemented in task_share.py. These are thread-safe objects that allow 
+data to be passed between tasks without race conditions. The key shared variables used are:
+
 goFlag — signals all tasks to start or stop setpointShare — base motor effort for line following linePosShare — line sensor centroid published by left motor, read by right motor turnDoneShare — synchronization flag for leader/follower turn coordination bumperFlag — set by bumper task when a switch is triggered psi_share — IMU heading in radians published by IMU task psi_dot_share — IMU yaw rate in radians per second
 File Structure
 The project is organized into the following files:

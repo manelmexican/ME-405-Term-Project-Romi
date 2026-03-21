@@ -6,6 +6,7 @@ Demo of our robot "Oil Spill" during our in-lab time trials:
 Romi Robot — Autonomous Track Navigation ME 405 | Cal Poly
 
 Overview
+
 This project implements a fully autonomous navigation program for a Pololu Romi robot platform. The robot completes a predefined track without any human input after calibration and startup.
 
 The robot performs the following sequence:
@@ -32,6 +33,7 @@ Hardware
 •	Dual DC motors with quadrature encoders
 
 
+
 Mechanical Design
 
 The mechanical design of the Romi robot was designed to be simple, making use of the existing mounting holes on the Romi chassis to mount all the robot's components without any custom-made parts. 
@@ -41,6 +43,7 @@ Wire management was mainly done by taping the wires to the side of the chassis t
 
 
 Electrical Design
+
 The Romi robot is powered by six AA batteries mounted in the chassis battery holder, which provides approximately 9V to the system. The STM32 Nucleo board is mounted directly on top of the Romi chassis and interfaces with all sensors and actuators through jumper wires connected to its GPIO pins.
 Motors and Encoders
 The two DC motors are driven through the Romi's onboard DRV8838 motor drivers using PWM signals and direction pins from the Nucleo. The motor control cables use three wires each (green, blue, yellow) with heatshrink splices, and are approximately 8 inches long with a 3 inch split at the motor end. The quadrature encoders are wired directly to the Nucleo using hardware timer pins capable of encoder mode. Each encoder cable uses two signal wires (yellow and blue) with a crossed heatshrink splice to correct for connector orientation.
@@ -52,6 +55,7 @@ Bump Sensors
 The two limit switches are wired with one wire soldered to ground and one to a digital GPIO pin on the Nucleo. The Nucleo's internal pull-up resistors are enabled in software, so the pin reads high normally and drops low when the switch is pressed. Left bumper is connected to pin PB2 and right bumper to PC13.
 
 Software Architecture
+
 The software is written in MicroPython and runs on the STM32 Nucleo microcontroller. It is organized around a cooperative multitasking framework that schedules multiple concurrent tasks without requiring an operating system or interrupts.
 Cooperative Multitasking
 The program uses a priority-based cooperative scheduler implemented in cotask.py. Each task is a Python generator function that yields control back to the scheduler after each execution cycle. The scheduler runs each task at its assigned period and priority, ensuring time-sensitive tasks like the bumper check run more frequently than lower priority tasks.
@@ -76,6 +80,7 @@ linesensor.py — QTRX-HD-11A driver, calibration, centroid calculation
 bno055.py — BNO055 IMU driver over I2C
  
 State Machine
+
 All the navigation logic is contained in a single finite state machine implemented in task_motor.py. Two instances of the same class are running concurrently, one for the left motor and one for the right motor, and they are synchronized through shared variables in a leader/follower pattern where the left motor always leads and indicates to the right motor when to follow.
 Leader/Follower Synchronization
 For all states where the two motors need to be coordinated (turns, nudges, forward motion), the left motor is responsible for the transition condition (counts or timer) and sets a signal value in turnDoneShare when it is done. The right motor polls turnDoneShare and makes its transition when it sees the signal. This ensures that both motors always start and stop together, regardless of scheduling jitter.
@@ -94,6 +99,7 @@ S8 LINE2 — Second line following segment for the wavy slalom path. Same struct
 S10 TURN 180 — 180 degree in-place rotation using TURN_180_COUNTS = 1100 (approximately 2x the 90 degree turn counts). Uses separate effort values TURN_180_EFFORT_L and TURN_180_EFFORT_R to ensure true in-place rotation. Disables both motors when complete.
 
 Controllers and Sensors
+
 Line Sensor — QTRX-HD-11A
 The Pololu QTRX-HD-11A is an 11-sensor analog reflectance array. Each sensor emits infrared light and measures the reflected intensity. Black tape absorbs light and returns a low value, while the white floor reflects it and returns a high value.
 At startup the sensor runs a 3 second calibration routine. During this window the robot must be swept slowly over both the black tape and the white floor surface so each sensor can record its minimum and maximum ADC values. All subsequent readings are normalized between 0 and 1000 using these stored values:

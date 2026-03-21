@@ -225,8 +225,24 @@ All turns and fixed distance moves use quadrature encoder counts rather than tim
 
 Diagrams
 
+<img width="975" height="1239" alt="image" src="https://github.com/user-attachments/assets/516cee3f-15b5-48cb-8753-43e9e33185a6" />
+
+Task diagram for Romi
+
 <img width="447" height="752" alt="image" src="https://github.com/user-attachments/assets/c484b94d-8e88-4c27-881c-afaeb6081063" />
+
 Task diagram for task_motor.py
 
+<img width="472" height="752" alt="image" src="https://github.com/user-attachments/assets/6b041f6e-7aab-4604-8078-bd5e84c8c949" />
+
+Task diagram for task_imu.py
+
+<img width="380" height="780" alt="image" src="https://github.com/user-attachments/assets/ef1aca01-1a4f-4c12-b6bf-f6cba089a572" />
+
+Task diagram for task_observer.py
+
+<img width="975" height="294" alt="image" src="https://github.com/user-attachments/assets/e0d3be0b-4945-4213-8a50-530e7330f847" />
+
+Block diagram for Control Structure
 
 

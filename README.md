@@ -231,6 +231,18 @@ Its line reading was very consistent despite it oscillating repeatedly due to it
 
 Once it got to the garage section of the track, the hard coded movement was very consistent and only had minimal errors when testing. The bumper sensors worked as intended, signaling our robot to reverse and turn consistently during every run. We did, however, have an issue with our robot detecting the line again afterwards and following the correct path.
 
+Reflection
+
+This Romi robot design was successful in demonstrating the effectiveness of combining sensor feedback with a state machine to navigate and complete a complex track. The use of proportional control for line following allowed the robot to follow the track accurately and stay aligned through a variety of different turns. Adjusting the Kp value proved to be effective in handling the sharp corner. Without the adjustment, the initial lower Kp value would have been insufficient, causing the robot to veer off course.
+
+The use of limit switches as our bump sensors was also effective in the design of the robot due to their simplicity in implementation. They were able to provide reliable and immediate feedback when bumping into the wall, which allowed the robot to correct its positioning by reversing and turning to face the track again. Due to the simplicity of the switches, they required little calibration and performed exceptionally well.
+
+However, the robot had limitations such as its reliance on hard-coded movements to navigate through the garage portion of the track. Although navigation was consistent, it lacked adaptability and relied on proper positioning to complete.
+Additionally, the line sensor displayed oscillatory behavior due to overcorrection at higher Kp values. Increasing the Kp value of the motors improved responsiveness to sharp corners while introducing instability on straighter segments of the track. This highlights the tradeoff between responsiveness and stability in proportional control while showcasing that there is no single optimal Kp value that would be successful in completing the track in its entirety.
+
+If we were to continue the project, we could make multiple improvements on the robot. Implementing a line-reacquisition state would allow the robot to actively search for the line if it were to deviate from the line, rather than relying on hard-coded movements to find its way back. Incorporating encoder or IMU feedback further would also help in improving consistency and reducing drift.
+
+Overall, this project highlighted the importance of balancing open-loop and closed-loop control strategies. While hard-coded movements can simplify certain tasks and aid in navigating tricky portions of the track, robust navigation in those environments would require continuous feedback and adaptability. 
 
 Diagrams
 

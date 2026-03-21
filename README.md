@@ -208,6 +208,7 @@ Each tick the current heading is compared to the target and the error is wrapped
 err = target minus current while err greater than pi: err minus = 2 x pi while err less than negative pi: err plus = 2 x pi
 
 A proportional correction is then applied in opposite directions to the two motors:
+
 correction = KP_HEADING x err left effort = base + correction right effort = base minus correction
 
 If the robot drifts left the heading increases, the error becomes negative, and the correction slows the left motor and speeds up the right to steer back. KP_HEADING = 10.0 was found to provide adequate correction without oscillation.

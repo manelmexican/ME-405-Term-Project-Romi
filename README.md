@@ -5,7 +5,6 @@ Demo of our robot "Oil Spill" during our in-lab time trials: https://youtu.be/ze
 
 ![0](https://github.com/user-attachments/assets/6ce85950-431d-4204-920d-94e866bf75e5)
 
-
 Romi Robot — Autonomous Track Navigation ME 405 | Cal Poly
 
 
